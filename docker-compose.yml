@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins
+    ports:
+      - "8090:8080"        # Jenkins UI en localhost:8090
+      - "50000:50000"      # Agentes Jenkins
+    volumes:
+      - jenkins_home:/var/jenkins_home                          # datos de Jenkins
+      - /var/run/docker.sock:/var/run/docker.sock               # acceso a Docker del host
+      - ../unir-test-master:/home/repo                          # repo de la app montado
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
